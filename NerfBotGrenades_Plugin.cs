@@ -2,23 +2,22 @@
 using BepInEx.Configuration;
 using BepInEx.Logging;
 
-namespace NerfBotGrenades
+namespace NerfBotGrenades;
+
+[BepInPlugin("com.lacyway.nbg", "NerfBotGrenades", "1.2.0")]
+internal class NerfBotGrenades_Plugin : BaseUnityPlugin
 {
-	[BepInPlugin("com.lacyway.nbg", "NerfBotGrenades", "1.1.0")]
-	internal class NerfBotGrenades_Plugin : BaseUnityPlugin
-	{
-		internal static ManualLogSource PluginLogger;
-		internal static ConfigEntry<float> Multiplier;
+    internal static ManualLogSource PluginLogger;
+    internal static ConfigEntry<float> Multiplier;
 
-		protected void Awake()
-		{
-			PluginLogger = Logger;
-			PluginLogger.LogInfo($"{nameof(NerfBotGrenades_Plugin)} has been loaded.");
+    protected void Awake()
+    {
+        PluginLogger = Logger;
+        PluginLogger.LogInfo($"{nameof(NerfBotGrenades_Plugin)} has been loaded.");
 
-			Multiplier = Config.Bind("1. Settings", "Multiplier", 0f, new ConfigDescription("The multiplier to bots inaccuracy with grenades",
-				new AcceptableValueRange<float>(0f, 10f)));
+        Multiplier = Config.Bind("1. Settings", "Multiplier", 0f, new ConfigDescription("The multiplier to bots inaccuracy with grenades",
+            new AcceptableValueRange<float>(0f, 10f)));
 
-			new BotGrenadeController_ToThrowDirection_Patch().Enable();
-		}
-	}
+        new BotGrenadeController_ToThrowDirection_Patch().Enable();
+    }
 }
