@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace NerfBotGrenades;
 
-internal class BotGrenadeController_ToThrowDirection_Patch : ModulePatch
+internal sealed class BotGrenadeController_ToThrowDirection_Patch : ModulePatch
 {
     protected override MethodBase GetTargetMethod()
     {
@@ -14,12 +14,12 @@ internal class BotGrenadeController_ToThrowDirection_Patch : ModulePatch
     }
 
     [PatchPrefix]
-    public static bool Prefix(ref Vector3 __result, BotGrenadeController __instance, Vector3 ___PrecisionOffset_1)
+    public static bool Prefix(ref Vector3 __result, BotGrenadeController __instance, Vector3 ____precisionOffset)
     {
 #if DEBUG
         Vector3 original = __instance.AIGreanageThrowData.Direction + ____precisionOffset;
 #endif
-        __result = __instance.AIGreanageThrowData.Direction + (___PrecisionOffset_1 * NerfBotGrenades_Plugin.Multiplier.Value);
+        __result = __instance.AIGreanageThrowData.Direction + (____precisionOffset * NerfBotGrenades_Plugin.Multiplier.Value);
 #if DEBUG
         NerfBotGrenades_Plugin.PluginLogger.LogWarning($"Modified grenade result: {__result}, original: {original}");
 #endif
